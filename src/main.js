@@ -348,7 +348,10 @@ function showPart(i) {
       : 'Point at a part, or click one, to read what it does.';
   }
   const detach = $('b-detach');
-  if (detach) detach.disabled = !(p && linked > 0);
+  if (detach) {
+    detach.disabled = !(p && linked > 0);
+    detach.title = p && linked > 0 ? `Detach ${p.name} from its group` : 'Select a linked part to detach it';
+  }
   if (pcDot) pcDot.style.background = p ? scene.getPartColorHex(i) : '#3a5a80';
   const pcColor = $('pc-color');
   if (pcColor) {
@@ -867,7 +870,7 @@ function updateModeButton() {
   const b = $('b-mode');
   if (!b) return;
   const hand = inputMode === 'hand';
-  b.textContent = hand ? 'Switch to mouse control' : 'Switch to hand gestures';
+  b.textContent = hand ? 'Switch to mouse' : 'Switch to hands';
   if (hand) {
     b.title = handSource === 'python'
       ? 'Stop Python hand tracking and use the mouse'

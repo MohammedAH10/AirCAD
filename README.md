@@ -185,7 +185,7 @@ landmarks only. The full CLI and message reference is in [`python/README.md`](py
 | Python hand tracking | **Python hand tracking** | Python bridge (`npm run hand-bridge`) |
 | Mouse / demos | **Use mouse instead** or **Try demo designs** | No camera |
 
-You can switch at any time with **Switch to hand gestures / Switch to mouse control**. Switching
+You can switch at any time with **Switch to hands / Switch to mouse**. Switching
 to mouse stops the active camera track and turns the camera light off. Mouse drag, zoom and click
 also keep working while hand gestures are on.
 
