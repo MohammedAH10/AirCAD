@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildAssemblyModel } from '../src/import/assemblyModel.js';
 
-function entry(name, radius, cloud = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0])) {
+function entry(name, radius, cloud = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]), dir = [0, 0, 0]) {
   return {
-    part: { name, desc: `${name} description`, color: '#4fe3e0', anchor: [0, 0, 0] },
+    part: { name, desc: `${name} description`, color: '#4fe3e0', anchor: [0, 0, 0], dir },
     cloud,
     surface: { name: `${name}-surface` },
     radius,
@@ -26,6 +26,14 @@ test('builds a multi-part assembly model', () => {
   assert.equal(modelDef.pack.json.radius, 8);
   assert.equal(modelDef.importStats.points, 6);
   assert.equal(modelDef.build(), parts);
+});
+
+test('keeps per-part explode directions', () => {
+  const { parts } = buildAssemblyModel([
+    entry('Bracket', 2, undefined, [1.5, -0.5, 0.25]),
+  ]);
+
+  assert.deepEqual(parts[0].instances[0].dir, [1.5, -0.5, 0.25]);
 });
 
 test('builds an empty assembly shell', () => {

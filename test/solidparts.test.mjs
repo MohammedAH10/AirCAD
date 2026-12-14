@@ -33,6 +33,29 @@ test('sets and changes solid part colours', () => {
   assert.equal(layer.setPartColor(4, '#ffffff'), false);
 });
 
+test('offsets solid parts along their explode direction', () => {
+  const layer = new SolidPartLayer(new THREE.Group());
+  layer.setParts([{
+    name: 'Bracket',
+    color: '#336699',
+    center: [1, 0, -1],
+    dir: [2, 1, 0],
+    surface: triangle(),
+  }]);
+  const entry = layer.entries[0];
+  const offsets = [new THREE.Vector3(0.5, -0.25, 0.1)];
+
+  layer.update(offsets, -1, -1, null, 2);
+  assert.equal(entry.pivot.position.x, 5.5);
+  assert.equal(entry.pivot.position.y, 1.75);
+  assert.equal(entry.pivot.position.z, -0.9);
+
+  layer.update(offsets, -1, -1, null, 0);
+  assert.equal(entry.pivot.position.x, 1.5);
+  assert.equal(entry.pivot.position.y, -0.25);
+  assert.equal(entry.pivot.position.z, -0.9);
+});
+
 test('clears solid parts', () => {
   const layer = new SolidPartLayer(new THREE.Group());
   layer.setParts([{ name: 'Part', color: '#ffffff', surface: triangle() }]);

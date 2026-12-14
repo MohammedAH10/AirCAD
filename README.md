@@ -16,6 +16,8 @@ an optional Python bridge can capture the webcam and stream hand landmarks into 
 - **Zero hardware.** A webcam is enough. Mouse control works with no camera at all.
 - **Your CAD, not a demo scene.** Import STL, OBJ, PLY, glTF, GLB, FBX, 3MF and FCStd meshes.
 - **Holographic assembly.** Translucent glass surfaces, glowing edges, labels and link lines.
+- **Exploded views.** Open your hand or drag the explode slider to pull every part apart, then
+  assemble the design again.
 - **Hands as the controller.** Point, pinch, twist, fist, rock sign and two-hand zoom.
 - **Two tracking engines.** Browser MediaPipe by default, or the Python bridge when you want
   the camera and model running outside the browser.
@@ -39,9 +41,11 @@ an optional Python bridge can capture the webcam and stream hand landmarks into 
    ring appear over it.
 2. **Bring in geometry.** Import one CAD file as a part, several files as an assembly, or load a
    built-in demo. Meshes become translucent glass surfaces with glowing edges and labels.
-3. **Assemble with gestures.** Pinch to grab and move a part, twist your wrist to spin it, use
+3. **Explode and assemble.** Open your hand to pull the parts apart and inspect the interior,
+   or use the **Explode** button and slider. A fist collapses the view again.
+4. **Assemble with gestures.** Pinch to grab and move a part, twist your wrist to spin it, use
    the rock sign to link it to a neighbour, and make a fist to detach it again.
-4. **Keep the result.** Recolor parts, rename them, switch between glass and point-cloud views,
+5. **Keep the result.** Recolor parts, rename them, switch between glass and point-cloud views,
    or upload an STL through the backend to keep it in the saved library.
 
 The browser path uses MediaPipe Hand Landmarker + Three.js. The Python path replaces only the
@@ -205,16 +209,17 @@ also keep working while hand gestures are on.
 
 ## Assembly gestures
 
-Pinch a part to grab it. It stays where you release it. Twist your wrist to spin a single part
-or linked group. Drag it near another part, then show the rock sign to lock the two groups
-together. Locked parts move and spin as one and are joined by a glowing link. Make a fist while
-a linked part is selected to detach it again.
+Open your hand to explode the assembly, then move it to rotate and tilt the view. Pinch a part
+to grab it. It stays where you release it. Twist your wrist to spin a single part or linked
+group. Drag it near another part, then show the rock sign to lock the two groups together.
+Locked parts move and spin as one and are joined by a glowing link. Make a fist to collapse the
+exploded view, or while a linked part is selected to detach it again.
 
 | Gesture | Effect |
 |---|---|
-| Open hand / move | Rotate and tilt the assembly |
+| Open hand | Explode the assembly; move your hand to rotate and tilt it |
 | Rock sign (index + pinky) | Lock the touched or selected part to its nearest neighbour |
-| Fist | Detach the touched or selected part from its group |
+| Fist | Collapse the exploded view and detach the touched or selected part from its group |
 | Point (index finger) | Highlight the part under your fingertip; hold still to select it |
 | Pinch while over a part | Grab and drag it; twist your wrist to spin it |
 | Two hands | Move them apart or together to zoom |
@@ -223,7 +228,8 @@ a linked part is selected to detach it again.
 ## Mouse and keyboard
 
 - Drag = rotate · scroll = zoom · click a part = inspect it.
-- `D` = detach selected part · `U` = unlink all parts · `R` = reset view.
+- `Space` = explode or assemble · `D` = detach selected part · `U` = unlink all parts ·
+  `R` = reset view.
 - `←` / `→` or `1`–`4` = switch model · `H` = show or hide the controls.
 - The top-right toolbar toggles the camera background, hand skeleton, labels, glass surface and
   fullscreen.
@@ -268,6 +274,7 @@ own CAD to work with solid, linkable parts.
 ## Tips
 
 - Use even light and a plain background. Keep your hand 40–80 cm from the camera, palm facing it.
+- Open your hand to explode the assembly, or press `Space` with mouse control.
 - Pinch, drag close to another part, then show the rock sign to lock them.
 - Twist your wrist while pinching to spin the grabbed part or linked group.
 - The peace sign needs a short hold so it does not trigger by accident.
