@@ -94,8 +94,11 @@ export class GestureEngine {
     if (!st.pinching && pr < 0.32 && canPinch) st.pinching = true;
     else if (st.pinching && (pr > 0.5 || !canPinch)) st.pinching = false;
 
+    const okSign = pr < 0.3 && ratios[0] < 1.75 && ext[1] && ext[2] && ext[3];
+
     let g = 'NONE';
-    if (st.pinching) g = 'PINCH';
+    if (okSign) g = 'OK';
+    else if (st.pinching) g = 'PINCH';
     else if (ext[0] && ext[3] && curl[1] && curl[2]) g = 'ROCK';
     else if (ext[0] && ext[1] && ext[2] && ext[3]) g = 'OPEN';
     else if (ext[0] && ext[1] && curl[2] && curl[3]) g = 'PEACE';
@@ -107,7 +110,7 @@ export class GestureEngine {
       st.cand = g;
       st.streak = 1;
     }
-    const need = g === 'PINCH' ? 2 : g === 'PEACE' ? 8 : g === 'ROCK' ? 5 : 3;
+    const need = g === 'PINCH' ? 2 : g === 'PEACE' || g === 'OK' ? 8 : g === 'ROCK' ? 5 : 3;
     if (st.streak >= need && st.stable !== st.cand) st.stable = st.cand;
 
     // viewport-space positions

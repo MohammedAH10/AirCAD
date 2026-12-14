@@ -972,6 +972,8 @@ let dwell = { i: -1, t: 0 };
 let peaceCool = 0;
 let lockCool = 0;
 let detachCool = 0;
+let assembleCool = 0;
+let assembleArmed = true;
 let lastTouched = { i: -1, t: 0 };
 const prevPalm = new Map();
 let activeKey = '';
@@ -1020,6 +1022,7 @@ function control(t, dt) {
   scene.holdVel = true;
   scene.idle = 0;
   const g = h.gesture;
+  if (g !== 'OK') assembleArmed = true;
   const palmPx = { x: h.palm.x * W, y: h.palm.y * H };
 
   let action = '';
@@ -1042,6 +1045,15 @@ function control(t, dt) {
       showPart(target);
       toast(`${scene.parts[target].name} is independent again`);
       action = 'FIST';
+    }
+  } else if (g === 'OK' && assembleArmed && t > assembleCool) {
+    const count = scene.assembleAll();
+    if (count > 0) {
+      assembleArmed = false;
+      assembleCool = t + 1.8;
+      endGrab();
+      showPart(-1);
+      toast(`Assembly restored — ${count} parts coupled`);
     }
   }
 

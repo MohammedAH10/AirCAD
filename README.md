@@ -44,7 +44,8 @@ an optional Python bridge can capture the webcam and stream hand landmarks into 
 3. **Explode and assemble.** Open your hand to pull the parts apart and inspect the interior,
    or use the **Explode** button and slider. A fist collapses the view again.
 4. **Assemble with gestures.** Pinch to grab and move a part, twist your wrist to spin it, use
-   the rock sign to link it to a neighbour, and make a fist to detach it again.
+   the rock sign to link it to a neighbour, and make a fist to detach it again. Hold the OK sign
+   to snap every part home and couple the whole assembly.
 5. **Keep the result.** Recolor parts, rename them, switch between glass and point-cloud views,
    or upload an STL through the backend to keep it in the saved library.
 
@@ -213,13 +214,15 @@ Open your hand to explode the assembly, then move it to rotate and tilt the view
 to grab it. It stays where you release it. Twist your wrist to spin a single part or linked
 group. Drag it near another part, then show the rock sign to lock the two groups together.
 Locked parts move and spin as one and are joined by a glowing link. Make a fist to collapse the
-exploded view, or while a linked part is selected to detach it again.
+exploded view, or while a linked part is selected to detach it again. The OK sign resets every
+part to its original position and couples all parts into one assembly.
 
 | Gesture | Effect |
 |---|---|
 | Open hand | Explode the assembly; move your hand to rotate and tilt it |
 | Rock sign (index + pinky) | Lock the touched or selected part to its nearest neighbour |
 | Fist | Collapse the exploded view and detach the touched or selected part from its group |
+| OK sign (thumb + index) | Return every part to its original place and couple the whole assembly |
 | Point (index finger) | Highlight the part under your fingertip; hold still to select it |
 | Pinch while over a part | Grab and drag it; twist your wrist to spin it |
 | Two hands | Move them apart or together to zoom |

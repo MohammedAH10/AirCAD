@@ -59,3 +59,9 @@ export function resetPartGroups(groups) {
   for (let i = 0; i < groups.length; i++) groups[i] = i;
   return groups;
 }
+
+export function coupleAllPartGroups(groups) {
+  if (!Array.isArray(groups) || groups.length === 0) return false;
+  groups.fill(0);
+  return true;
+}

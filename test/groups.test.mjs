@@ -9,6 +9,7 @@ import {
   mergePartGroups,
   normalizePartGroups,
   resetPartGroups,
+  coupleAllPartGroups,
 } from '../src/assembly/groups.js';
 
 test('creates one group per part', () => {
@@ -60,4 +61,14 @@ test('resets groups back to one per part', () => {
   mergePartGroups(groups, 0, 2);
   resetPartGroups(groups);
   assert.deepEqual(groups, [0, 1, 2]);
+});
+
+test('couples every part into one assembly', () => {
+  const groups = createPartGroups(4);
+  mergePartGroups(groups, 1, 2);
+
+  assert.equal(coupleAllPartGroups(groups), true);
+  assert.deepEqual(groups, [0, 0, 0, 0]);
+  assert.deepEqual(groupMembers(groups, 3), [0, 1, 2, 3]);
+  assert.equal(coupleAllPartGroups([]), false);
 });

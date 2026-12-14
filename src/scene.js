@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { clamp, damp } from './utils.js';
 import { SolidPartLayer } from './scene/solidParts.js';
-import { normalizePartGroups, groupMembers, mergePartGroups, resetPartGroups, detachPart as detachPartGroup } from './assembly/groups.js';
+import { normalizePartGroups, groupMembers, mergePartGroups, resetPartGroups, coupleAllPartGroups, detachPart as detachPartGroup } from './assembly/groups.js';
 
 const MAXP = 24; // max parts per model (must match the shader array size)
 const CAM_Z = 9.5;
@@ -548,6 +548,24 @@ export class HoloScene {
     const def = this.models[this.index];
     if (def) def.partGroups = this.partGroups.slice();
     this.idle = 0;
+  }
+
+  assembleAll() {
+    const count = this.parts?.length || 0;
+    if (!count) return 0;
+    this.explodeTarget = 0;
+    this.releaseAll(true);
+    for (const rotation of this.partRot) rotation.identity();
+    coupleAllPartGroups(this.partGroups);
+    const def = this.models[this.index];
+    if (def) {
+      def.partGroups = this.partGroups.slice();
+      def.partTransforms = this.parts.map(() => ({ offset: [0, 0, 0], rot: [0, 0, 0, 1] }));
+    }
+    this.setHover(-1);
+    this.setSel(-1);
+    this.idle = 0;
+    return count;
   }
 
   lockSegments() {
