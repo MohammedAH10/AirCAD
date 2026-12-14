@@ -72,6 +72,7 @@ export class SolidPartLayer {
         geometry,
         material,
         partCenter: [part.center?.[0] || 0, part.center?.[1] || 0, part.center?.[2] || 0],
+        dir: part.dir || [0, 0, 0],
         baseEmissive: 0.55,
         baseOpacity: 0.3,
       });
@@ -95,11 +96,16 @@ export class SolidPartLayer {
     return true;
   }
 
-  update(offsets, hover = -1, selected = -1, rotations = null) {
+  update(offsets, hover = -1, selected = -1, rotations = null, explode = 0) {
     for (const entry of this.entries) {
       const offset = offsets[entry.index];
       const c = entry.partCenter;
-      entry.pivot.position.set(c[0] + (offset?.x || 0), c[1] + (offset?.y || 0), c[2] + (offset?.z || 0));
+      const d = entry.dir;
+      entry.pivot.position.set(
+        c[0] + d[0] * explode + (offset?.x || 0),
+        c[1] + d[1] * explode + (offset?.y || 0),
+        c[2] + d[2] * explode + (offset?.z || 0),
+      );
       const rotation = rotations?.[entry.index];
       if (rotation) entry.mesh.quaternion.copy(rotation);
       const hot = entry.index === hover || entry.index === selected;
